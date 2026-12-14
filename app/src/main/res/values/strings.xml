@@ -1,11 +1,16 @@
 <resources>
-    <string name="app_name">NotePad</string>
+    <string name="app_name">EasyNote</string>
     <string name="new_note_title">Nueva nota</string>
     <string name="save_note">Guardar nota</string>
     <string name="empty_title_error">El título de la nota no puede estar vacio</string>
     <string name="save_note_error">Error al guardar la nota</string>
+    <string name="delete_note_error">Error al borrar la nota</string>
     <string name="load_notes_error">Error al cargar las notas</string>
     <string name="note_not_found">Nota no encontrada</string>
     <string name="note_saved">Nota guardada</string>
     <string name="delete_note">Borrar nota</string>
+    <string name="back">Regresar</string>
+    <string name="new_note_placeholder">Escribe tus apuntes aquí…</string>
+    <string name="create_new_note">Cree una nueva nota</string>
+    <string name="edit_note">Edite la nota actual</string>
 </resources>

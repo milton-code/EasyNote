@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.miltoncode.notepad"
+    namespace = "com.miltoncode.easynote"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.miltoncode.notepad"
+        applicationId = "com.miltoncode.easynote"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

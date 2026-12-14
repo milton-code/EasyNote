@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NotePad"
+rootProject.name = "EasyNote"
 include(":app")
  

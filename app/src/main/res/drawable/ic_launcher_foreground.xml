@@ -1,25 +1,31 @@
-<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <group
-        android:pivotX="54"
-        android:pivotY="54"
-        android:scaleX="0.75"
-        android:scaleY="0.75">
-        <!-- Paper note body -->
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M32,24h28l16,16v40c0,2.21 -1.79,4 -4,4H32c-2.21,0 -4,-1.79 -4,-4V28c0,-2.21 1.79,-4 4,-4z" />
-        <!-- Folded corner effect -->
-        <path
-            android:fillColor="#D8D8D8"
-            android:pathData="M60,24v16h16L60,24z" />
-        <!-- Note text lines in Crimson color -->
-        <path
-            android:fillColor="#990024"
-            android:pathData="M36,44h36v4H36z M36,52h36v4H36z M36,60h26v4H36z M36,68h30v4H36z" />
-    </group>
+    android:viewportWidth="960"
+    android:viewportHeight="960"
+    android:tint="#2E2700"
+    android:autoMirrored="true">
+  <group android:scaleX="0.522"
+      android:scaleY="0.522"
+      android:translateX="229.44"
+      android:translateY="229.44">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M200,760L560,760L560,560L760,560L760,200Q760,200 760,200Q760,200 760,200L200,200Q200,200 200,200Q200,200 200,200L200,760Q200,760 200,760Q200,760 200,760ZM200,840Q167,840 143.5,816.5Q120,793 120,760L120,200Q120,167 143.5,143.5Q167,120 200,120L760,120Q793,120 816.5,143.5Q840,167 840,200L840,600L600,840L200,840ZM280,560L280,480L480,480L480,560L280,560ZM280,400L280,320L680,320L680,400L280,400ZM200,760L200,760L200,560L200,200Q200,200 200,200Q200,200 200,200L200,200Q200,200 200,200Q200,200 200,200L200,760Q200,760 200,760Q200,760 200,760Z"/>
+  </group>
 </vector>

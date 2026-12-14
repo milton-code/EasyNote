@@ -1,1 +1,1 @@
-# NotePad
+# EasyNote
