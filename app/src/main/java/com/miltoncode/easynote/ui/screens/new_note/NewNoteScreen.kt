@@ -45,12 +45,12 @@ fun NewNoteScreen(
     viewModel: NewNoteViewModel
 ) {
     val noteState = viewModel.noteState.collectAsStateWithLifecycle()
-    val displayTitle = noteState.value.title
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     var isFocused by remember { mutableStateOf(false) }
 
     LaunchedEffect(key1 = true) {
+        viewModel.setTitle(context.resources.getString(R.string.new_note_title))
         viewModel.eventFlow.collectLatest { event ->
             when (event) {
                 is NewNoteViewModel.UiEvent.ShowSnackbar -> {
@@ -67,7 +67,7 @@ fun NewNoteScreen(
 
     NewNoteScreenContent(
         modifier = modifier,
-        title = displayTitle,
+        title = noteState.value.title,
         content = noteState.value.content,
         onContentChange = { newContent -> viewModel.setContent(newContent) },
         onFocusChanged = { focused -> isFocused = focused },

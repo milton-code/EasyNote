@@ -1,5 +1,6 @@
 package com.miltoncode.easynote.ui.screens.new_note
 
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.miltoncode.easynote.R
@@ -19,7 +20,6 @@ import javax.inject.Inject
 class NewNoteViewModel @Inject constructor(
     private val saveNoteUseCase: SaveNoteUseCase
 ) : ViewModel() {
-
 
     private val _noteState = MutableStateFlow(Note())
     val noteState = _noteState.asStateFlow()

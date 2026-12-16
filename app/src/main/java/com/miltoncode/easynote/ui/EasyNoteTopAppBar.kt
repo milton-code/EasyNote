@@ -2,6 +2,7 @@ package com.miltoncode.easynote.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
@@ -18,13 +19,19 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import com.miltoncode.easynote.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -82,7 +89,7 @@ fun EasyNoteTopAppBar(
                     Icon(
                         imageVector = Icons.Filled.Delete,
                         contentDescription = stringResource(R.string.delete_note),
-                        tint = Color.White
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -90,37 +97,52 @@ fun EasyNoteTopAppBar(
     )
 
     if (showDialog) {
-        var editedTitle by remember(title) { mutableStateOf(title) }
+        var tfvTitle by remember(title) {
+            mutableStateOf(
+                TextFieldValue(
+                    text = title,
+                    selection = TextRange(0, title.length)
+                )
+            )
+        }
+        val focusRequester = remember { FocusRequester() }
+
+        LaunchedEffect(Unit) {
+            focusRequester.requestFocus()
+        }
 
         AlertDialog(
             onDismissRequest = { showDialog = false },
-            title = { Text(text = "Cambiar título de la nota") },
+            title = { Text(text = stringResource(R.string.change_note_title)) },
             text = {
                 OutlinedTextField(
-                    value = editedTitle,
-                    onValueChange = { editedTitle = it },
-                    label = { Text(text = "Título") },
+                    value = tfvTitle,
+                    onValueChange = { tfvTitle = it },
+                    label = { Text(text = stringResource(R.string.title_label)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
                 )
             },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        if (editedTitle.isNotBlank()) {
-                            onTitleChanged(editedTitle)
+                        if (tfvTitle.text.isNotBlank()) {
+                            onTitleChanged(tfvTitle.text)
                         }
                         showDialog = false
                     }
                 ) {
-                    Text(text = "Guardar")
+                    Text(text = stringResource(R.string.save))
                 }
             },
             dismissButton = {
                 TextButton(
                     onClick = { showDialog = false }
                 ) {
-                    Text(text = "Cancelar")
+                    Text(text = stringResource(R.string.cancel))
                 }
             }
         )

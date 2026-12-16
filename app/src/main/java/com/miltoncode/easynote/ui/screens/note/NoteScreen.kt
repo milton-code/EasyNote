@@ -65,6 +65,7 @@ fun NoteScreen(
         saveNote = { note -> viewModel.saveNote(note) },
         navigateUp = { navController.navigateUp() },
         snackbarHostState = snackbarHostState,
+        deleteNote = { note -> viewModel.deleteNote(note) }
     )
 
 }
@@ -74,9 +75,9 @@ fun NoteScreen(
 fun NoteScreenContent(
     modifier: Modifier,
     noteScreenState: NoteScreenState,
-    saveNote: (Note) -> Unit = {},
-    deleteNote: (Note) -> Unit = {},
-    navigateUp: () -> Unit = {},
+    saveNote: (Note) -> Unit,
+    deleteNote: (Note) -> Unit,
+    navigateUp: () -> Unit,
     snackbarHostState: SnackbarHostState
 ){
     when (noteScreenState) {
