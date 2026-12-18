@@ -1,5 +1,7 @@
 package com.miltoncode.easynote.ui.screens.new_note
 
+import android.content.res.Configuration
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,12 +10,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
@@ -30,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -96,13 +101,27 @@ fun NewNoteScreenContent(
     snackbarHostState: SnackbarHostState
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val defaultTitle = stringResource(R.string.new_note_title)
+    val hasUnsavedChanges = content.isNotBlank() || title != defaultTitle
+    var showDiscardDialog by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = hasUnsavedChanges) {
+        showDiscardDialog = true
+    }
+
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             EasyNoteTopAppBar(
                 title = title,
                 canNavigateBack = true,
-                navigateUp = { navigateUp() },
+                navigateUp = {
+                    if (hasUnsavedChanges) {
+                        showDiscardDialog = true
+                    } else {
+                        navigateUp()
+                    }
+                },
                 canSave = true,
                 saveNote = { saveNote() },
                 onBarClickEnabled = true,
@@ -118,10 +137,10 @@ fun NewNoteScreenContent(
                 .padding(
                     top = innerPadding.calculateTopPadding(),
                     start = innerPadding.calculateStartPadding(
-                        layoutDirection = androidx.compose.ui.unit.LayoutDirection.Ltr
+                        layoutDirection = LayoutDirection.Ltr
                     ),
                     end = innerPadding.calculateStartPadding(
-                        layoutDirection = androidx.compose.ui.unit.LayoutDirection.Rtl
+                        layoutDirection = LayoutDirection.Rtl
                     ),
                     bottom = if (isFocused) 0.dp else innerPadding.calculateBottomPadding()
                 ),
@@ -144,12 +163,9 @@ fun NewNoteScreenContent(
                     },
                 textStyle = MaterialTheme.typography.bodyLarge,
                 colors = TextFieldDefaults.colors(
-                    // 1. Fondo idéntico al Scaffold en ambos estados (evita parpadeos al tocar)
                     focusedContainerColor = MaterialTheme.colorScheme.surface,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                     disabledContainerColor = MaterialTheme.colorScheme.surface,
-
-                    // 2. Oculta la línea inferior del TextField para que parezca una hoja libre
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                     disabledIndicatorColor = Color.Transparent,
@@ -157,10 +173,38 @@ fun NewNoteScreenContent(
             )
         }
     }
+
+    if (showDiscardDialog) {
+        AlertDialog(
+            onDismissRequest = { showDiscardDialog = false },
+            title = { Text(text = stringResource(R.string.discard_changes_dialog_title)) },
+            text = { Text(text = stringResource(R.string.discard_changes_dialog_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDiscardDialog = false
+                        navigateUp()
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.discard),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showDiscardDialog = false }
+                ) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
 }
 
 @Preview(
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
     showBackground = true
 )
 @Composable

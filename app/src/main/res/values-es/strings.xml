@@ -14,8 +14,14 @@
     <string name="new_note_placeholder">Escribe tus apuntes aquí…</string>
     <string name="create_new_note">Cree una nueva nota</string>
     <string name="edit_note">Editar nota actual</string>
-    <string name="change_note_title">Cambiar el título de la nota</string>
+    <string name="change_note_title">Editar título</string>
     <string name="title_label">Título</string>
     <string name="save">Guardar</string>
     <string name="cancel">Cancelar</string>
+    <string name="delete_note_dialog_title">¿Eliminar nota?</string>
+    <string name="delete_note_dialog_message">¿Estás seguro de que deseas eliminar esta nota?</string>
+    <string name="delete">Eliminar</string>
+    <string name="discard_changes_dialog_title">¿Descartar cambios?</string>
+    <string name="discard_changes_dialog_message">Tienes cambios sin guardar. ¿Estás seguro de que deseas descartarlos y salir?</string>
+    <string name="discard">Descartar</string>
 </resources>

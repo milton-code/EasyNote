@@ -1,5 +1,6 @@
 package com.miltoncode.easynote.ui.screens.note.utils
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
@@ -9,6 +10,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -17,6 +19,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -52,8 +55,14 @@ fun NoteLoadedScreen(
     var editedContent by remember(note) { mutableStateOf(note.content) }
     var canSaveState by remember { mutableStateOf(false) }
     var canDeleteState by remember { mutableStateOf(true) }
+    var showDiscardDialog by remember { mutableStateOf(false) }
 
+    val hasUnsavedChanges = canSaveState && (editedTitle != note.title || editedContent != note.content)
     val focusRequester = remember { FocusRequester() }
+
+    BackHandler(enabled = hasUnsavedChanges) {
+        showDiscardDialog = true
+    }
 
     LaunchedEffect(canSaveState) {
         if (canSaveState) {
@@ -67,7 +76,13 @@ fun NoteLoadedScreen(
             EasyNoteTopAppBar(
                 title = editedTitle,
                 canNavigateBack = true,
-                navigateUp = { navigateUp() },
+                navigateUp = {
+                    if (hasUnsavedChanges) {
+                        showDiscardDialog = true
+                    } else {
+                        navigateUp()
+                    }
+                },
                 canSave = canSaveState,
                 canDelete = canDeleteState,
                 saveNote = {
@@ -140,5 +155,33 @@ fun NoteLoadedScreen(
                 )
             }
         }
+    }
+
+    if (showDiscardDialog) {
+        AlertDialog(
+            onDismissRequest = { showDiscardDialog = false },
+            title = { Text(text = stringResource(R.string.discard_changes_dialog_title)) },
+            text = { Text(text = stringResource(R.string.discard_changes_dialog_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDiscardDialog = false
+                        navigateUp()
+                    }
+                ) {
+                    Text(
+                        text = stringResource(R.string.discard),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showDiscardDialog = false }
+                ) {
+                    Text(text = stringResource(R.string.cancel))
+                }
+            }
+        )
     }
 }
