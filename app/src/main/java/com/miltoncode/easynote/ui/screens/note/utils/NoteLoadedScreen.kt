@@ -2,6 +2,7 @@ package com.miltoncode.easynote.ui.screens.note.utils
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -34,6 +35,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.miltoncode.easynote.R
@@ -124,6 +126,12 @@ fun NoteLoadedScreen(
             modifier = modifier
                 .padding(
                     top = innerPadding.calculateTopPadding(),
+                    start = innerPadding.calculateStartPadding(
+                        layoutDirection = LayoutDirection.Ltr
+                    ),
+                    end = innerPadding.calculateStartPadding(
+                        layoutDirection = LayoutDirection.Rtl
+                    ),
                     bottom = if (canSaveState) 0.dp else innerPadding.calculateBottomPadding()
                 )
         ) {
